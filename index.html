@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Instagram Profile Mockup - Simulador de perfil do Instagram">
+    <title>Instagram Profile Mockup</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Toolbar -->
+    <div class="toolbar">
+        <div class="toolbar-container">
+            <h1 class="toolbar-title">Instagram Profile Mockup</h1>
+            <div class="toolbar-actions">
+                <button class="toolbar-btn" data-action="reset" aria-label="Novo perfil (limpar tudo)">
+                    <span class="icon-new"></span>
+                    Novo
+                </button>
+                <button class="toolbar-btn" data-action="save" aria-label="Salvar perfil">
+                    <span class="icon-save"></span>
+                    Salvar
+                </button>
+                <button class="toolbar-btn" data-action="load" aria-label="Carregar perfil salvo">
+                    <span class="icon-load"></span>
+                    Carregar
+                </button>
+                <button class="toolbar-btn" data-action="export" aria-label="Exportar como PNG">
+                    <span class="icon-export"></span>
+                    Exportar PNG
+                </button>
+                <button class="toolbar-btn theme-toggle" data-action="theme" aria-label="Alternar tema claro/escuro">
+                    <span class="icon-theme"></span>
+                    Tema
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-container" id="profile-content">
+        <!-- Profile Header -->
+        <header class="profile-header">
+            <!-- Avatar Section -->
+            <div class="avatar-section">
+                <div 
+                    id="profile-avatar-dropzone" 
+                    class="avatar-dropzone" 
+                    role="button"
+                    tabindex="0"
+                    aria-label="Foto de perfil - clique ou arraste para alterar"
+                >
+                    <img id="avatar-image" src="assets/avatar-placeholder.png" alt="Foto de perfil">
+                    <div class="avatar-overlay">
+                        <span class="avatar-edit-text">Alterar foto</span>
+                    </div>
+                </div>
+                <input type="file" id="avatar-file-input" accept="image/*" hidden>
+            </div>
+
+            <!-- Profile Info Section -->
+            <div class="profile-info">
+                <!-- Row 1: Display Name and Edit Button -->
+                <div class="profile-row profile-name-row">
+                    <h2 
+                        id="display-name" 
+                        class="display-name editable"
+                        contenteditable="false"
+                        data-placeholder="Seu Nome"
+                        role="textbox"
+                        aria-label="Nome de exibição"
+                    >Seu Nome</h2>
+                    <button class="btn-edit-profile" aria-label="Editar perfil (apenas visual)">
+                        Editar perfil
+                    </button>
+                </div>
+
+                <!-- Row 2: Stats -->
+                <div class="profile-row profile-stats">
+                    <div class="stat-item">
+                        <span 
+                            id="count-posts" 
+                            class="stat-count editable"
+                            contenteditable="false"
+                            data-type="number"
+                            role="textbox"
+                            aria-label="Número de posts"
+                        >12</span>
+                        <span class="stat-label">posts</span>
+                    </div>
+                    <div class="stat-item">
+                        <span 
+                            id="count-followers" 
+                            class="stat-count editable"
+                            contenteditable="false"
+                            data-type="number"
+                            role="textbox"
+                            aria-label="Número de seguidores"
+                        >1.234</span>
+                        <span class="stat-label">seguidores</span>
+                    </div>
+                    <div class="stat-item">
+                        <span 
+                            id="count-following" 
+                            class="stat-count editable"
+                            contenteditable="false"
+                            data-type="number"
+                            role="textbox"
+                            aria-label="Número de seguindo"
+                        >321</span>
+                        <span class="stat-label">seguindo</span>
+                    </div>
+                </div>
+
+                <!-- Row 3: Username -->
+                <div class="profile-row">
+                    <span 
+                        id="username" 
+                        class="username editable"
+                        contenteditable="false"
+                        data-placeholder="@seuperfil"
+                        role="textbox"
+                        aria-label="Nome de usuário"
+                    >@seudv</span>
+                </div>
+
+                <!-- Row 4: Bio and Link -->
+                <div class="profile-row profile-bio-section">
+                    <p 
+                        id="bio" 
+                        class="bio editable"
+                        contenteditable="false"
+                        data-placeholder="Escreva sua bio aqui..."
+                        role="textbox"
+                        aria-label="Biografia"
+                    >Escreva sua bio aqui…</p>
+                    <a 
+                        id="bio-link" 
+                        class="bio-link editable"
+                        contenteditable="false"
+                        href="https://seusite.com"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-placeholder="https://seusite.com"
+                        role="textbox"
+                        aria-label="Link do perfil"
+                    >https://seusite.com</a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Profile Tabs -->
+        <nav class="profile-tabs" role="tablist">
+            <button class="tab-item active" role="tab" aria-selected="true" aria-label="Posts">
+                <span class="tab-icon icon-grid"></span>
+                <span class="tab-label">POSTS</span>
+            </button>
+            <button class="tab-item" role="tab" aria-selected="false" aria-label="Reels">
+                <span class="tab-icon icon-reels"></span>
+                <span class="tab-label">REELS</span>
+            </button>
+            <button class="tab-item" role="tab" aria-selected="false" aria-label="Marcados">
+                <span class="tab-icon icon-tagged"></span>
+                <span class="tab-label">MARCADOS</span>
+            </button>
+        </nav>
+
+        <!-- Posts Grid -->
+        <section id="posts-grid" class="posts-grid" role="list" aria-label="Grade de posts">
+            <!-- Grid items will be generated by JavaScript -->
+        </section>
+    </main>
+
+    <!-- Notifications -->
+    <div id="notification" class="notification" role="alert" aria-live="polite"></div>
+
+    <!-- Context Menu -->
+    <div id="context-menu" class="context-menu" hidden>
+        <button class="context-menu-item" data-action="change-image">
+            <span class="icon-upload"></span>
+            Trocar imagem
+        </button>
+        <button class="context-menu-item" data-action="url-image">
+            <span class="icon-link"></span>
+            Imagem por URL
+        </button>
+        <button class="context-menu-item context-menu-danger" data-action="remove-image">
+            <span class="icon-trash"></span>
+            Remover
+        </button>
+    </div>
+
+    <!-- Hidden file input for posts -->
+    <input type="file" id="post-file-input" accept="image/*" hidden>
+
+    <script src="app.js"></script>
+</body>
+</html>
