@@ -14,7 +14,7 @@ let state = {
     displayName: 'Seu Nome',
     username: '@seudv',
     bio: 'Escreva sua bio aqui…',
-    link: 'https://seusite.com',
+    link: 'https://link do seu wensite aqui .com',
     counts: {
         posts: '12',
         followers: '1.234',
@@ -141,7 +141,7 @@ function resetState() {
         displayName: 'Seu Nome',
         username: '@seudv',
         bio: 'Escreva sua bio aqui…',
-        link: 'https://seusite.com',
+        link: 'https://link do seu website aqui.com',
         counts: {
             posts: '12',
             followers: '1.234',
